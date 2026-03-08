@@ -1,0 +1,22 @@
+[
+  {
+    "id": "fruits",
+    "name": "Fruits"
+  },
+  {
+    "id": "vegetables",
+    "name": "Vegetables"
+  },
+  {
+    "id": "dairy",
+    "name": "Dairy"
+  },
+  {
+    "id": "meat",
+    "name": "Meat"
+  },
+  {
+    "id": "beverages",
+    "name": "Beverages"
+  }
+]
