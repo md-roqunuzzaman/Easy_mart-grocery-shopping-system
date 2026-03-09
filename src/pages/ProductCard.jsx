@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { Heart, Eye } from "lucide-react";
 import { useState } from "react";
 import { FaCartPlus } from "react-icons/fa";
 import { Link, useNavigate } from "react-router";
@@ -10,7 +10,6 @@ import { useQueryClient } from "@tanstack/react-query";
 const ProductCard = ({ product }) => {
   const [quantity, setQuantity] = useState(0);
   const navigate = useNavigate();
-
   const { user } = useAuth();
   const axiosSecure = useAxios();
   const queryClient = useQueryClient();
@@ -39,7 +38,6 @@ const ProductCard = ({ product }) => {
     if (res.data.success) {
       queryClient.invalidateQueries(["cart"]);
       queryClient.invalidateQueries(["cart-count"]);
-
       Swal.fire("Success!", "Added To Cart", "success");
     }
   };
@@ -49,7 +47,6 @@ const ProductCard = ({ product }) => {
     if (!user) return;
 
     const newQty = quantity - 1;
-
     if (newQty < 0) return;
 
     setQuantity(newQty);
@@ -78,7 +75,7 @@ const ProductCard = ({ product }) => {
     });
 
     if (res.data.success) {
-      Swal.fire("❤️ Added Wishlist");
+      Swal.fire("❤️ Added to Wishlist");
       queryClient.invalidateQueries(["wishlist-count"]);
     } else {
       Swal.fire("Already in Wishlist");
@@ -86,69 +83,80 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <Link to={`/product/${product._id}`}>
-      <div className="shadow rounded-xl p-4 group relative overflow-hidden bg-white transition hover:shadow-xl">
-        {/* ⭐ Image Section */}
-        <div className="relative rounded-lg overflow-hidden">
-          <img
-            src={product.image}
-            className="h-60 w-full object-cover transition duration-500 group-hover:scale-110"
-          />
+    <div className="shadow rounded-xl p-4 group relative overflow-hidden bg-white transition hover:shadow-xl">
+      {/* ⭐ Image Section */}
+      <div className="relative rounded-lg overflow-hidden">
+        <img
+          src={product.image}
+          className="h-60 w-full object-cover transition duration-500 group-hover:scale-110"
+        />
 
-          {/* ❤️ Wishlist Hover Icon Animation */}
+        {/* ❤️ Wishlist */}
+        <button
+          onClick={handleWishlist}
+          className="
+          absolute top-4
+          -right-12
+          group-hover:right-4
+          transition-all duration-500
+          bg-white p-2 rounded-full shadow hover:bg-red-50
+        "
+        >
+          <Heart className="text-red-500" size={20} />
+        </button>
+
+        {/* 👁 Product Details */}
+        <Link
+          to={`/product/${product._id}`}
+          className="
+          absolute top-16
+          -right-12
+          group-hover:right-4
+          transition-all duration-500
+          bg-white p-2 rounded-full shadow hover:bg-green-50
+        "
+        >
+          <Eye className="text-green-600" size={20} />
+        </Link>
+      </div>
+
+      {/* ⭐ Product Info */}
+      <h2 className="text-lg font-bold mt-3">{product.name}</h2>
+      <p className="font-bold">
+        Price: <span className="text-green-600 ml-1">${product.price}</span>
+      </p>
+
+      {/* ⭐ Cart Section */}
+      <div className="mt-4">
+        {quantity === 0 ? (
           <button
-            onClick={handleWishlist}
-            className="
-            absolute top-4
-            -right-12
-            group-hover:right-4
-            transition-all duration-500
-            bg-white p-2 rounded-full shadow hover:bg-red-50
-          "
+            onClick={handleIncrease}
+            className="w-full flex items-center justify-center gap-2 bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition"
           >
-            <Heart className="text-red-500" size={20} />
+            <FaCartPlus />
+            Add To Cart
           </button>
-        </div>
+        ) : (
+          <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg">
+            <button
+              onClick={handleDecrease}
+              className="px-3 py-1 bg-white rounded hover:bg-gray-200"
+            >
+              −
+            </button>
 
-        {/* ⭐ Product Info */}
-        <h2 className="text-lg font-bold mt-3">{product.name}</h2>
+            <span className="font-semibold">{quantity}</span>
 
-        <p className="font-bold">
-          Price :<span className="text-green-600 ml-1">${product.price}</span>
-        </p>
-
-        {/* ⭐ Cart Section */}
-        <div className="mt-4">
-          {quantity === 0 ? (
             <button
               onClick={handleIncrease}
-              className="w-full flex items-center justify-center gap-2 bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition"
+              className="px-3 py-1 bg-white rounded hover:bg-gray-200"
             >
-              <FaCartPlus />
-              Add To Cart
+              +
             </button>
-          ) : (
-            <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg">
-              <button
-                onClick={handleDecrease}
-                className="px-3 py-1 bg-white rounded hover:bg-gray-200"
-              >
-                −
-              </button>
-
-              <span className="font-semibold">{quantity}</span>
-
-              <button
-                onClick={handleIncrease}
-                className="px-3 py-1 bg-white rounded hover:bg-gray-200"
-              >
-                +
-              </button>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-    </Link>
+    </div>
   );
 };
 

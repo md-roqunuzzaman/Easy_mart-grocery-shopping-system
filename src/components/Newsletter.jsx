@@ -9,9 +9,12 @@ const Newsletter = () => {
     if (!email) return;
 
     try {
-      const res = await axios.post("http://localhost:5000/subscribe", {
-        email,
-      });
+      const res = await axios.post(
+        "https://easy-mart-backend-puce.vercel.app/subscribe",
+        {
+          email,
+        },
+      );
 
       if (res.data.success) {
         Swal.fire("Subscribed!", "Check your email", "success");

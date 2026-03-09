@@ -31,7 +31,7 @@ const AuthProvider = ({ children }) => {
       if (currentUser?.email) {
         try {
           const res = await axios.post(
-            "http://localhost:5000/jwt",
+            "https://easy-mart-backend-puce.vercel.app/jwt",
             {
               email: currentUser.email,
             },

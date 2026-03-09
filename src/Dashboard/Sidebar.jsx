@@ -16,13 +16,13 @@ const Sidebar = ({ open, closeMenu }) => {
   const { role, loading } = useUserRole();
   const navigate = useNavigate();
 
-  if (loading || role === null) {
-    return (
-      <div className="w-72 h-screen flex justify-center items-center bg-white shadow-xl fixed left-0 top-0">
-        <span className="loading loading-spinner loading-lg" />
-      </div>
-    );
-  }
+  // if (loading || role === null) {
+  //   return (
+  //     <div className="w-72 h-screen flex justify-center items-center bg-white shadow-xl fixed left-0 top-0">
+  //       <span className="loading loading-spinner loading-lg" />
+  //     </div>
+  //   );
+  // }
 
   return (
     <aside
@@ -42,7 +42,7 @@ const Sidebar = ({ open, closeMenu }) => {
       </div>
 
       <h2 className="text-2xl font-bold text-green-600 mb-6 text-center">
-        EasyMart Admin
+        EasyMart Admin hey
       </h2>
 
       <ul className="space-y-2">

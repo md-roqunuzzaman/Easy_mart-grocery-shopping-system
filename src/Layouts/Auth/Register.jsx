@@ -32,7 +32,7 @@ const Register = () => {
       await updateUserProfile(profileInfo);
 
       console.log("Profile updated successfully");
-      await axios.post("http://localhost:5000/users", {
+      await axios.post("https://easy-mart-backend-puce.vercel.app/users", {
         name: profileInfo.displayName,
         email: email,
         photoURL: profileInfo.photoURL,

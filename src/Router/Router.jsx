@@ -18,7 +18,7 @@ import AdminRouter from "./AdminRouter";
 import AddProductForm from "../ProductManagement/AddProductForm";
 import ManageProducts from "../ProductManagement/ManageProducts";
 import EditProduct from "../ProductManagement/EditProduct";
-import Chat from "../pages/chat/Chat";
+
 import MyOrders from "../pages/myOrder/MyOrder";
 import OrderManagement from "../pages/OrderManagement/OrderManageMent";
 import Wishlist from "../pages/WishList/WishList";
@@ -33,13 +33,13 @@ export const router = createBrowserRouter([
       //  {
       //    path: "/products",
       //    Component: Products,
-      //    loader: () => fetch("http://localhost:5000/products"),
+      //    loader: () => fetch("https://easy-mart-backend-puce.vercel.app/products"),
       //  },
       //  {
       //    path: "products/category/:categoryId",
       //    Component: CategoryProducts,
       //    loader: ({ params }) =>
-      //      fetch(`http://localhost:5000/products/category/${params.categoryId}`),
+      //      fetch(`https://easy-mart-backend-puce.vercel.app/products/category/${params.categoryId}`),
       //  },
       {
         index: true, // 🔥 Home page
@@ -47,7 +47,7 @@ export const router = createBrowserRouter([
         loader: ({ request }) => {
           const category = new URL(request.url).searchParams.get("category");
 
-          let api = "http://localhost:5000/products";
+          let api = "https://easy-mart-backend-puce.vercel.app/products";
 
           if (category) {
             api += "?category=" + category;
@@ -63,7 +63,7 @@ export const router = createBrowserRouter([
         loader: ({ request }) => {
           const category = new URL(request.url).searchParams.get("category");
 
-          let api = "http://localhost:5000/products";
+          let api = "https://easy-mart-backend-puce.vercel.app/products";
 
           if (category) {
             api += "?category=" + category;
@@ -134,11 +134,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/dashboard",
-    element: (
-      <AdminRouter>
-        <Dashboard></Dashboard>
-      </AdminRouter>
-    ),
+    Component: DAshBoardLayout,
     children: [
       { index: true, Component: DashHome },
       {
@@ -173,10 +169,7 @@ export const router = createBrowserRouter([
           </AdminRouter>
         ),
       },
-      {
-        path: "chat",
-        element: <Chat></Chat>,
-      },
+
       {
         path: "orderManagement",
         element: (

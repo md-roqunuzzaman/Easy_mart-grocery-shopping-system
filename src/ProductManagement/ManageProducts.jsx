@@ -12,8 +12,8 @@ const ManageProducts = () => {
   const { data: products = [] } = useQuery({
     queryKey: ["products"],
     queryFn: async () => {
-      const res = await axios.get("/products");
-      return res.data;
+      const res = await axios.get("/products?limit=1000");
+      return res.data.products;
     },
   });
 

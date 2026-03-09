@@ -14,10 +14,12 @@ import {
   ShoppingCart,
   LogOut,
 } from "lucide-react";
+import useUserRole from "../../hooks/useUserRole";
 
 const Navbar = () => {
   const { user, signout } = useAuth();
   const axios = useAxios();
+  const { role } = useUserRole();
   const navigate = useNavigate();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,9 +75,6 @@ const Navbar = () => {
           </NavLink>
           <NavLink to="/products" className="hover:text-green-600">
             Shop
-          </NavLink>
-          <NavLink to="/offers" className="hover:text-green-600">
-            Offers
           </NavLink>
         </div>
 
@@ -135,15 +134,16 @@ const Navbar = () => {
                     {user.displayName || "User"}
                   </div>
 
-                  <Link
-                    to="/dashboard"
-                    onClick={() => setProfileOpen(false)}
-                    className="block px-3 py-2 hover:bg-gray-100 rounded flex items-center gap-2"
-                  >
-                    <LayoutDashboard size={16} />
-                    Dashboard
-                  </Link>
-
+                  {role === "admin" && (
+                    <Link
+                      to="/dashboard"
+                      onClick={() => setProfileOpen(false)}
+                      className="block px-3 py-2 hover:bg-gray-100 rounded flex items-center gap-2"
+                    >
+                      <LayoutDashboard size={16} />
+                      Dashboard
+                    </Link>
+                  )}
                   <Link
                     to="/myOrder"
                     onClick={() => setProfileOpen(false)}

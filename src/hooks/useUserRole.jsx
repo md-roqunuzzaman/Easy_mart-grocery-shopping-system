@@ -18,7 +18,7 @@ const useUserRole = () => {
         setLoading(true);
 
         const res = await axios.get(
-          `http://localhost:5000/user-role/${user.email}`,
+          `https://easy-mart-backend-puce.vercel.app/user-role/${user.email}`,
         );
 
         setRole(res.data.role);

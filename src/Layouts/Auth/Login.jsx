@@ -6,6 +6,8 @@ import useAuth from "../../hooks/useAuth";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [loginError, setLoginError] = useState(""); // ⭐ Error state
+
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -17,30 +19,43 @@ const Login = () => {
   } = useForm();
 
   const onSubmit = (data) => {
-    console.log("Login Data:", data);
+    setLoginError(""); // Clear previous error
     const { email, password } = data;
+
     signIn(email, password)
       .then((res) => {
-        console.log(res.user);
         navigate(location.state || "/");
       })
-      .catch((error) => console.log(error));
+      .catch((error) => {
+        console.log(error);
+
+        // ⭐ Friendly error message
+        if (
+          error.code === "auth/invalid-email" ||
+          error.code === "auth/user-not-found"
+        ) {
+          setLoginError("User not found. Please check your email.");
+        } else if (error.code === "auth/wrong-password") {
+          setLoginError("Incorrect password. Please try again.");
+        } else if (error.code === "auth/invalid-credential") {
+          setLoginError("Invalid login credentials.");
+        } else {
+          setLoginError("Login failed. Please try again.");
+        }
+      });
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
-        {/* Title */}
         <h2 className="text-2xl font-bold text-center mb-6 text-green-600">
           EasyMart Login
         </h2>
 
-        {/* Form */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           {/* Email */}
           <div className="text-start">
             <label className="block text-sm font-medium mb-1">Email</label>
-
             <input
               type="email"
               placeholder="Enter your email"
@@ -53,7 +68,6 @@ const Login = () => {
                 },
               })}
             />
-
             {errors.email && (
               <p className="text-red-500 text-sm mt-1">
                 {errors.email.message}
@@ -64,7 +78,6 @@ const Login = () => {
           {/* Password */}
           <div className="text-start">
             <label className="block text-sm font-medium mb-1">Password</label>
-
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
@@ -78,7 +91,6 @@ const Login = () => {
                   },
                 })}
               />
-
               <span
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-2.5 cursor-pointer text-gray-500"
@@ -86,7 +98,6 @@ const Login = () => {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </span>
             </div>
-
             {errors.password && (
               <p className="text-red-500 text-sm mt-1">
                 {errors.password.message}
@@ -100,11 +111,15 @@ const Login = () => {
               <input type="checkbox" />
               Remember me
             </label>
-
             <span className="text-green-600 cursor-pointer hover:underline">
               Forgot password?
             </span>
           </div>
+
+          {/* Login Error Message */}
+          {loginError && (
+            <p className="text-red-500 text-center font-medium">{loginError}</p>
+          )}
 
           {/* Button */}
           <button className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
@@ -112,7 +127,6 @@ const Login = () => {
           </button>
         </form>
 
-        {/* Footer */}
         <p className="text-center text-sm mt-6">
           Don't have an account?{" "}
           <Link
